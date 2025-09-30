@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status = "error" strict = "true">
+
+    <Properties>
+        <Property name = "stdPattern" >%d{yyyy-MM-dd HH:mm:ss} [%t] %-5level %logger{5} - %msg%n</Property>
+    </Properties>
+
+    <Appenders>
+        <Console name = "Console">
+            <Layout type = "patternLayout" pattern = "${stdPattern}" />
+        </Console>
+    </Appenders>
+
+    <Loggers>
+        <Root level = "info">
+            <AppenderRef ref="Console"/>
+        </Root>
+    </Loggers>
+</Configuration>

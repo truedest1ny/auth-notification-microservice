@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: mail-service
+  mail:
+    host: ${SPRING_MAIL_HOST}
+    port: 587
+    username: ${SPRING_MAIL_USERNAME}
+    password: ${SPRING_MAIL_PASSWORD}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.ssl.trust: ${SPRING_MAIL_PROPERTIES_SMTP_SSL_TRUST}
+  rabbitmq:
+    host: rabbitmq
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        auto-startup: true
+        retry:
+          enabled: true
+          initial-interval: 1300ms
+          max-attempts: 3
+          multiplier: 2.0
+    custom:
+      queue-name: notification_queue
+      exchange-name: notification_exchange
+      routing-key: notification_routing_key
+
+server:
+  port: 8081
